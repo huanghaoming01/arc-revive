@@ -1,0 +1,14 @@
+# Copy this file to config.yaml and fill in your values.
+
+# Auth service URL: local Docker or your HTTPS domain (host[:port] must be <= 19 chars)
+auth_url: http://127.0.0.1:9099
+
+# Account to create in the emulator (leave password empty to auto-generate a 32-char hex password)
+email: <example@example.com>
+password: ""
+display_name: <example>
+
+# macOS Arc paths & codesign identity (leave empty for ad-hoc "-", or set "<Apple Development: ...>")
+arc_app: /Applications/Arc.app
+arc_backup: ~/Desktop/Arc.app.backup
+sign_identity: ""

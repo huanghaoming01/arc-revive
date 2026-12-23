@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "bundle_identifier": "company.thebrowser.Browser",
+  "bundle_short_version": "1.178.2",
+  "supported_arches": ["arm64"],
+  "slices": {
+    "arm64": {
+      "cputype": "0x0100000c",
+      "fat_offset": "0x549c000",
+      "max_hostport_len": 19,
+      "patches": [
+        {
+          "id": "endpoint_scheme_cstr",
+          "group": "endpoints",
+          "kind": "cstring_scheme",
+          "off": "0x8fb6c5f",
+          "slot_len": 6,
+          "orig_ascii": "https:",
+          "desc": "Firebase Auth URL scheme (__TEXT,__cstring)"
+        },
+        {
+          "id": "endpoint_v3_v2_templates_sanity",
+          "group": "endpoints",
+          "kind": "cstring_assert",
+          "off": "0x8fb6c6c",
+          "slot_len": 69,
+          "orig_hex": "25402f2f25402f6964656e74697479746f6f6c6b69742f76332f72656c79696e6770617274792f25403f6b65793d25400025402f2f25402f76322f25403f6b65793d254000",
+          "desc": "Sanity check v3 + v2 URL format templates (unmodified)"
+        },
+        {
+          "id": "endpoint_v3_host_cstr",
+          "group": "endpoints",
+          "kind": "cstring_host",
+          "off": "0x8fc2fa0",
+          "slot_len": 20,
+          "orig_hex": "7777772e676f6f676c65617069732e636f6d0000",
+          "desc": "Identity Toolkit v3 host (www.googleapis.com -> HOSTPORT)"
+        },
+        {
+          "id": "endpoint_v2_host_cstr",
+          "group": "endpoints",
+          "kind": "cstring_host",
+          "off": "0x8fb6cb7",
+          "slot_len": 31,
+          "orig_hex": "6964656e74697479746f6f6c6b69742e676f6f676c65617069732e636f6d00",
+          "desc": "Identity Toolkit v2 host (identitytoolkit.googleapis.com -> HOSTPORT)"
+        },
+        {
+          "id": "endpoint_securetoken_tmpl_cstr",
+          "group": "endpoints",
+          "kind": "cstring_token_template",
+          "off": "0x8fb7010",
+          "slot_len": 26,
+          "orig_ascii": "https://%@/v1/token?key=%@",
+          "desc": "SecureToken URL template scheme"
+        },
+        {
+          "id": "endpoint_securetoken_host_cstr",
+          "group": "endpoints",
+          "kind": "cstring_host",
+          "off": "0x8fb7060",
+          "slot_len": 27,
+          "orig_hex": "736563757265746f6b656e2e676f6f676c65617069732e636f6d00",
+          "desc": "SecureToken host (securetoken.googleapis.com -> HOSTPORT)"
+        },
+        {
+          "id": "endpoint_scheme_cfstr_len",
+          "group": "endpoints",
+          "kind": "u64_len_scheme",
+          "off": "0x9a33df0",
+          "orig_u64": 6,
+          "desc": "CFString length for scheme (http:=5, https:=6)"
+        },
+        {
+          "id": "endpoint_v3_tmpl_cfstr_len_sanity",
+          "group": "endpoints",
+          "kind": "u64_assert",
+          "off": "0x9a33e30",
+          "orig_u64": 48,
+          "desc": "Sanity check CFString length for v3 template"
+        },
+        {
+          "id": "endpoint_v3_host_cfstr_len",
+          "group": "endpoints",
+          "kind": "u64_len_host",
+          "off": "0x9a33e90",
+          "orig_u64": 18,
+          "desc": "CFString length for v3 host"
+        },
+        {
+          "id": "endpoint_v2_host_cfstr_len",
+          "group": "endpoints",
+          "kind": "u64_len_host",
+          "off": "0x9a33eb0",
+          "orig_u64": 30,
+          "desc": "CFString length for v2 host"
+        },
+        {
+          "id": "endpoint_securetoken_tmpl_cfstr_len",
+          "group": "endpoints",
+          "kind": "u64_len_token_template",
+          "off": "0x9a34630",
+          "orig_u64": 26,
+          "desc": "CFString length for SecureToken template (http=25, https=26)"
+        },
+        {
+          "id": "endpoint_securetoken_host_cfstr_len",
+          "group": "endpoints",
+          "kind": "u64_len_host",
+          "off": "0x9a346b0",
+          "orig_u64": 26,
+          "desc": "CFString length for SecureToken host"
+        },
+        {
+          "id": "gtmsessionfetcher_allow_http",
+          "group": "endpoints",
+          "kind": "bytes",
+          "when": "scheme==http",
+          "off": "0x66bcd9c",
+          "orig_hex": "800200b4",
+          "new_hex": "1f2003d5",
+          "desc": "nop emulatorHostAndPort==nil branch to allow http/localhost in GTMSessionFetcher (only needed for http)"
+        },
+        {
+          "id": "firauth_keychain_skip_dp",
+          "group": "keychain",
+          "kind": "bytes",
+          "off": "0x66cab70",
+          "orig_hex": "20010034",
+          "new_hex": "09000014",
+          "desc": "FIRAuthKeychainServices skip kSecUseDataProtectionKeychain (b +0x24)"
+        },
+        {
+          "id": "firauth_stored_user_skip_dp",
+          "group": "keychain",
+          "kind": "bytes",
+          "off": "0x66cbb20",
+          "orig_hex": "e0000034",
+          "new_hex": "07000014",
+          "desc": "FIRAuthStoredUserManager skip kSecUseDataProtectionKeychain (b +0x1c)"
+        },
+        {
+          "id": "gul_keychain_storage_skip_dp",
+          "group": "keychain",
+          "kind": "bytes",
+          "off": "0x66e775c",
+          "orig_hex": "20010034",
+          "new_hex": "09000014",
+          "desc": "GULKeychainStorage skip kSecUseDataProtectionKeychain"
+        },
+        {
+          "id": "gul_keychain_utils_skip_dp",
+          "group": "keychain",
+          "kind": "bytes",
+          "off": "0x66e7ce0",
+          "orig_hex": "20010034",
+          "new_hex": "09000014",
+          "desc": "GULKeychainUtils skip kSecUseDataProtectionKeychain"
+        },
+        {
+          "id": "arc_firebase_dp_false_1",
+          "group": "keychain",
+          "kind": "bytes",
+          "off": "0x67a7a00",
+          "orig_hex": "28008052",
+          "new_hex": "08008052",
+          "desc": "Arc Firebase module DPkeychain=true -> false (site 1)"
+        },
+        {
+          "id": "arc_firebase_dp_false_2",
+          "group": "keychain",
+          "kind": "bytes",
+          "off": "0x67a7ef8",
+          "orig_hex": "28008052",
+          "new_hex": "08008052",
+          "desc": "Arc Firebase module DPkeychain=true -> false (site 2)"
+        },
+        {
+          "id": "firauth_skip_access_group",
+          "group": "keychain",
+          "kind": "bytes",
+          "off": "0x66cbabc",
+          "orig_hex": "c9d89494",
+          "new_hex": "1f2003d5",
+          "desc": "Do not set kSecAttrAccessGroup in FIRAuth (nop)"
+        },
+        {
+          "id": "gul_skip_access_group",
+          "group": "keychain",
+          "kind": "bytes",
+          "off": "0x66e772c",
+          "orig_hex": "f30000b4",
+          "new_hex": "07000014",
+          "desc": "Do not set kSecAttrAccessGroup in GUL"
+        },
+        {
+          "id": "arc_keychain_client_access_group_nil",
+          "group": "keychain",
+          "kind": "bytes",
+          "off": "0x5cbc258",
+          "orig_hex": "6006c03d",
+          "new_hex": "00e4004f",
+          "desc": "Arc KeychainClient force accessGroup=nil (movi.2d v0,#0)"
+        },
+        {
+          "id": "eol_farewell_banner_false",
+          "group": "eol_bypass",
+          "kind": "bytes",
+          "off": "0x6903c78",
+          "orig_hex": "a0f35e38",
+          "new_hex": "00008052",
+          "desc": "arc-farewell-banner-enabled getter -> always false (mov w0,#0)"
+        },
+        {
+          "id": "eol_force_sign_out_false",
+          "group": "eol_bypass",
+          "kind": "bytes",
+          "off": "0x690413c",
+          "orig_hex": "a0f35e38",
+          "new_hex": "00008052",
+          "desc": "arc-force-sign-out-enabled getter -> always false (mov w0,#0), bypasses ThankYouView lockout"
+        },
+        {
+          "id": "eol_production_shutdown_year_9999",
+          "group": "eol_bypass",
+          "kind": "bytes",
+          "off": "0x68fc134",
+          "orig_hex": "44fd8052",
+          "new_hex": "e4e18452",
+          "desc": "productionShutdownDate year 2026 (#0x7ea) -> 9999 (#0x270f)"
+        },
+        {
+          "id": "eol_ld_force_sign_out_key_defang",
+          "group": "eol_bypass",
+          "kind": "cstring_fixed",
+          "off": "0x8fca040",
+          "slot_len": 27,
+          "orig_ascii": "arc-force-sign-out-enabled\u0000",
+          "new_ascii": "arc-force-sign-out-enablex\u0000",
+          "desc": "Defang LaunchDarkly arc-force-sign-out-enabled key so Combine publishers stay default false"
+        },
+        {
+          "id": "cloudkit_default_container_nil",
+          "group": "cloudkit_fix",
+          "kind": "bytes",
+          "off": "0x6c67b60",
+          "orig_hex": "30f97d94",
+          "new_hex": "000080d2",
+          "desc": "Skip [CKContainer defaultContainer] and return nil (mov x0,#0, fixes Preferences crash)"
+        }
+      ]
+    }
+  }
+}
